@@ -1,0 +1,255 @@
+
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  color: #333;
+  overflow-x: hidden;
+  background: linear-gradient(270deg, #ffecd2, #fcb69f, #f6d365, #fda085);
+  background-size: 800% 800%;
+  animation: gradientBG 20s ease infinite;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  top: 10%;
+  left: 15%;
+  animation: floatShape 12s ease-in-out infinite;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  bottom: 5%;
+  right: 10%;
+  animation: floatShape 18s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+body .chef-img {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 120px;
+  height: 120px;
+  z-index: 0;
+  opacity: 0.85;
+  animation: floatChef 6s ease-in-out infinite alternate;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+
+.container {
+  position: relative;
+  z-index: 1; 
+  padding: 20px;
+  min-height: 100vh;
+}
+
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+@keyframes floatShape {
+  0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) translateX(20px) rotate(45deg); }
+  100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+}
+
+/* =========================
+   Chef Floating Animation
+   ========================= */
+@keyframes floatChef {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(-5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* =========================
+   Title
+   ========================= */
+.title {
+  
+  font-size: 42px;
+  margin-bottom: 25px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff6a88, #131212);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeIn 1.2s ease forwards;
+}
+
+/* =========================
+   Search Box
+   ========================= */
+.search {
+  padding: 12px 20px;
+  width: 320px;
+  max-width: 90%;
+  border-radius: 50px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.search:focus {
+  box-shadow: 0 12px 25px rgba(255, 111, 97, 0.35);
+  transform: scale(1.03);
+}
+
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  width: 260px;
+  padding: 25px 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-12px) rotateZ(1deg);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  background: rgba(255, 255, 255, 1);
+}
+
+
+.loader {
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #ff6f61;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  margin: 30px auto;
+  animation: spin 1s linear infinite;
+}
+
+
+.error {
+  color: #ff4b5c;
+  font-weight: 600;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+
+@media(max-width: 768px){
+  .card-container {
+    gap: 15px;
+  }
+  .card {
+    width: 90%;
+  }
+}
+
+
+.add-recipe-form {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-radius: 25px;
+  padding: 30px 25px;
+  max-width: 900px;
+  margin: 30px auto;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.add-recipe-form:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+}
+
+.add-recipe-form h2 {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+  color: #ff6a88;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+}
+
+/* Input Fields */
+.add-recipe-form input {
+  flex: 1 1 180px;
+  padding: 14px 20px;
+  font-size: 18px;
+  border-radius: 15px;
+  border: 1px solid #ddd;
+  outline: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.add-recipe-form input:focus {
+  border-color: #ff6a88;
+  box-shadow: 0 8px 25px rgba(255, 111, 97, 0.25);
+  transform: scale(1.05);
+}
+
+
+.add-recipe-form .add-btn {
+  flex: 1 1 200px;
+  padding: 14px 25px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 18px;
+  border: none;
+  background: linear-gradient(90deg, #ff6a88, #ff99ac);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-recipe-form .add-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(255, 111, 97, 0.4);
+  background: linear-gradient(90deg, #ff99ac, #ff6a88);
+}
+
